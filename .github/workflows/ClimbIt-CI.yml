@@ -91,7 +91,7 @@ jobs:
       - name: Run semantic-release
         id: semantic
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
         run: npx semantic-release
 
       - name: Set up Docker Buildx
@@ -134,7 +134,7 @@ jobs:
         with:
           repository: Melendo/ClimbIt-GitOps
           path: gitops-repo
-          token: ${{ secrets.GITOPS_PAT }}
+          token: ${{ secrets.GH_PAT }}
 
       - name: Update image tag in ClimbIt-GitOps
         if: steps.semantic.outputs.new_release_published == 'true'
