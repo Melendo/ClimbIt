@@ -108,3 +108,31 @@ jobs:
             git commit -m "chore(gitops): actualizar image.tag a ${NEW_VERSION} (${TARGET_ENV})"
             git push
           fi
+
+      - name: Checkout develop for back-merge
+        if: steps.semantic.outputs.new_release_published == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v6
+        with:
+          ref: develop
+          fetch-depth: 0
+          path: backmerge-repo
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Sync main back into develop
+        if: steps.semantic.outputs.new_release_published == 'true' && github.ref == 'refs/heads/main'
+        working-directory: backmerge-repo
+        env:
+          NEW_VERSION: ${{ steps.semantic.outputs.new_release_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main
+
+          if git merge --ff-only origin/main; then
+            echo "Fast-forwarded develop to main (v${NEW_VERSION})"
+          else
+            git merge -X theirs -m "chore(release): sync main into develop (v${NEW_VERSION})" origin/main
+          fi
+
+          git push origin develop
