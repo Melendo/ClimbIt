@@ -9,6 +9,7 @@ on:
 jobs:
   release:
     name: Semantic Release, Docker Build & GitOps
+    if: "!startsWith(github.event.head_commit.message, 'chore(release):')"
     runs-on: ubuntu-latest
 
     permissions:
