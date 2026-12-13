@@ -54,7 +54,7 @@ Tipos principales y su efecto en `semantic-release`:
 
 ### Qué ocurre automáticamente al mergear en `develop`
 El workflow `ClimbIt-SemanticRelease&GitOps` se dispara en `push` a `develop` y:
-1. Ejecuta `semantic-release` en modo prerelease (`X.Y.Z-dev.N`), actualizando `CHANGELOG.md`, `package.json`, `package-lock.json` y creando el commit `chore(release): ... [skip ci]`.
+1. Ejecuta `semantic-release` en modo prerelease (`X.Y.Z-dev.N`), actualizando `CHANGELOG.md`, `package.json`, `package-lock.json` y creando el commit `chore(release): ...`.
 2. Construye y publica las imágenes de desarrollo en GHCR:
    - `ghcr.io/melendo/climbit-backend:<version>`
    - `ghcr.io/melendo/climbit-frontend:<version>`

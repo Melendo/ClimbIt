@@ -13,6 +13,7 @@ on:
 jobs:
   test:
     name: Run Linters & Jest Tests
+    if: "github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(release):')"
     runs-on: ubuntu-latest
 
     services:
