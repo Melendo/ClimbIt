@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.3.0-dev.1](https://github.com/Melendo/ClimbIt/compare/v1.2.0...v1.3.0-dev.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** resolve security vulnerabilities across monorepo dependencies ([#292](https://github.com/Melendo/ClimbIt/issues/292)) ([f6d0301](https://github.com/Melendo/ClimbIt/commit/f6d03015b53d0596b9f188be0a34b5c0df40ee16))
+
+
+### Features
+
+* **ci:** add automatic back-merge from main to develop after release ([#294](https://github.com/Melendo/ClimbIt/issues/294)) ([cb1919d](https://github.com/Melendo/ClimbIt/commit/cb1919d109860343bb92b2a786f744430a374510))
+
+# [1.2.0-dev.3](https://github.com/Melendo/ClimbIt/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** resolve security vulnerabilities across monorepo dependencies ([#292](https://github.com/Melendo/ClimbIt/issues/292)) ([f6d0301](https://github.com/Melendo/ClimbIt/commit/f6d03015b53d0596b9f188be0a34b5c0df40ee16))
+
 # [1.2.0](https://github.com/Melendo/ClimbIt/compare/v1.1.0...v1.2.0) (2026-12-13)
 
 
