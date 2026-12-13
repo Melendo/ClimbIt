@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.2.0-dev.3](https://github.com/Melendo/ClimbIt/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** resolve security vulnerabilities across monorepo dependencies ([#292](https://github.com/Melendo/ClimbIt/issues/292)) ([f6d0301](https://github.com/Melendo/ClimbIt/commit/f6d03015b53d0596b9f188be0a34b5c0df40ee16))
+
 # [1.2.0-dev.2](https://github.com/Melendo/ClimbIt/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)
 
 
