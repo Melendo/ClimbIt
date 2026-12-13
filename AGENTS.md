@@ -80,6 +80,7 @@ El workflow `ClimbIt-SemanticRelease&GitOps` se dispara en `push` a `main` y:
    - `ghcr.io/melendo/climbit-backend:<version>`
    - `ghcr.io/melendo/climbit-frontend:<version>`
 3. Actualiza `charts/climbit/values-prod.yaml` en el repositorio `Melendo/ClimbIt-GitOps`.
+4. Realiza un **back-merge automático de `main` hacia `develop`** para mantener `CHANGELOG.md`, `package.json` y `package-lock.json` sincronizados y evitar conflictos en futuras PRs `develop` → `main`.
 
 ---
 
