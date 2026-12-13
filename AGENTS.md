@@ -89,5 +89,5 @@ El workflow `ClimbIt-SemanticRelease&GitOps` se dispara en `push` a `main` y:
 | :--- | :--- | :--- | :--- |
 | `ClimbIt-Test` | `ClimbIt-Test.yml` | `pull_request` y `push` (`develop`, `main`) | ESLint, migraciones y tests Jest con cobertura sobre PostgreSQL |
 | `ClimbIt-SemanticRelease&GitOps` | `ClimbIt-SemanticRelease-GitOps.yml` | `push` (`develop`, `main`) | `semantic-release`, publicación de imágenes en GHCR y actualización de `ClimbIt-GitOps` |
-| `Validate PR Title` | `pr-title.yml` | `pull_request_target` (`develop`) | Valida que el título de la PR siga Conventional Commits |
+| `Validate PR Title` | `pr-title.yml` | `pull_request` (`develop`) | Valida que el título de la PR siga Conventional Commits |
 | `Enforce Develop to Main` | `enforce-develop-to-main.yml` | `pull_request` (`main`) | Garantiza que toda PR a `main` provenga exclusivamente de `develop` |
