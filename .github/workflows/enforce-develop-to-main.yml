@@ -1,0 +1,23 @@
+name: Enforce Develop to Main
+
+on:
+  pull_request:
+    branches:
+      - 'main'
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+jobs:
+  check-source-branch:
+    name: Require PR from develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate source branch is develop
+        run: |
+          if [ "${{ github.head_ref }}" != "develop" ]; then
+            echo "::error::Las PRs hacia 'main' solo pueden provenir de la rama 'develop' (rama actual: '${{ github.head_ref }}')."
+            exit 1
+          fi
+          echo "Validación correcta: la PR proviene de 'develop'."

@@ -1,0 +1,109 @@
+name: ClimbIt-SemanticRelease&GitOps
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'develop'
+
+jobs:
+  release:
+    name: Semantic Release, Docker Build & GitOps
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run semantic-release
+        id: semantic
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        run: npx semantic-release
+
+      - name: Set up Docker Buildx
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Container Registry
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push backend image
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./apps/backend
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/melendo/climbit-backend:${{ steps.semantic.outputs.new_release_version }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Build and push frontend image
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./apps/frontend
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/melendo/climbit-frontend:${{ steps.semantic.outputs.new_release_version }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+      - name: Checkout ClimbIt-GitOps
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: Melendo/ClimbIt-GitOps
+          path: gitops-repo
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Update image tag in ClimbIt-GitOps
+        if: steps.semantic.outputs.new_release_published == 'true'
+        working-directory: gitops-repo
+        env:
+          NEW_VERSION: ${{ steps.semantic.outputs.new_release_version }}
+          GIT_REF: ${{ github.ref }}
+        run: |
+          if [ "$GIT_REF" = "refs/heads/develop" ]; then
+            TARGET_FILE="charts/climbit/values-dev.yaml"
+            TARGET_ENV="dev"
+          else
+            TARGET_FILE="charts/climbit/values-prod.yaml"
+            TARGET_ENV="prod"
+          fi
+
+          yq -i '.image.tag = strenv(NEW_VERSION) | .image.backendTag = null' "$TARGET_FILE"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET_FILE"
+          if git diff --cached --quiet; then
+            echo "No changes to commit in $TARGET_FILE"
+          else
+            git commit -m "chore(gitops): actualizar image.tag a ${NEW_VERSION} (${TARGET_ENV})"
+            git push
+          fi
