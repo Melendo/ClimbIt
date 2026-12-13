@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.2.0-dev.2](https://github.com/Melendo/ClimbIt/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** remove skip ci from semantic-release to unblock PR checks ([#291](https://github.com/Melendo/ClimbIt/issues/291)) ([8e0e78c](https://github.com/Melendo/ClimbIt/commit/8e0e78c7ddf07288abdf6d9141bd1d2711932c2c))
+
 # [1.2.0-dev.1](https://github.com/Melendo/ClimbIt/compare/v1.1.0...v1.2.0-dev.1) (2026-12-13)
 
 
