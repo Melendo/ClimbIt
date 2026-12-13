@@ -9,6 +9,18 @@ All notable changes to this project will be documented in this file. See [Conven
 
 * **deps:** resolve security vulnerabilities across monorepo dependencies ([#292](https://github.com/Melendo/ClimbIt/issues/292)) ([f6d0301](https://github.com/Melendo/ClimbIt/commit/f6d03015b53d0596b9f188be0a34b5c0df40ee16))
 
+# [1.2.0](https://github.com/Melendo/ClimbIt/compare/v1.1.0...v1.2.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** remove skip ci from semantic-release to unblock PR checks ([#291](https://github.com/Melendo/ClimbIt/issues/291)) ([8e0e78c](https://github.com/Melendo/ClimbIt/commit/8e0e78c7ddf07288abdf6d9141bd1d2711932c2c))
+
+
+### Features
+
+* **docs:** add AGENTS.md with repository development workflow ([#289](https://github.com/Melendo/ClimbIt/issues/289)) ([1a07dc2](https://github.com/Melendo/ClimbIt/commit/1a07dc20f8e43542f1d0016b8d7f4cfd4890b77b))
+
 # [1.2.0-dev.2](https://github.com/Melendo/ClimbIt/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)
 
 
