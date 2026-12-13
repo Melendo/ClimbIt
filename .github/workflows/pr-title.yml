@@ -1,12 +1,13 @@
 name: Validate PR Title
 
 on:
-  pull_request_target:
-    branches: 
+  pull_request:
+    branches:
       - develop
     types:
       - opened
       - edited
+      - reopened
       - synchronize
 
 permissions:
