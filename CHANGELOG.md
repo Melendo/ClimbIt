@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.2.0-dev.1](https://github.com/Melendo/ClimbIt/compare/v1.1.0...v1.2.0-dev.1) (2026-12-13)
+
+
+### Features
+
+* **docs:** add AGENTS.md with repository development workflow ([#289](https://github.com/Melendo/ClimbIt/issues/289)) ([1a07dc2](https://github.com/Melendo/ClimbIt/commit/1a07dc20f8e43542f1d0016b8d7f4cfd4890b77b))
+
 # [1.1.0](https://github.com/Melendo/ClimbIt/compare/v1.0.1...v1.1.0) (2026-12-13)
 
 
